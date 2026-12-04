@@ -516,6 +516,57 @@ Both lemmas are verified numerically in the ranges above, but neither is
 proved here. They are the natural next targets for a complete proof of
 (5.9).
 
+#### 5.2.4. The analytic tail and a concrete route to \(B(x)\le-1.25\)
+
+The one remaining analytic input is a uniform bound for
+\[
+B(x)=\sum_{\substack{d\le x\\ d\ \mathrm{odd}}}\mu(d)\frac{\log d}{\phi(d)}.
+\]
+The Dirichlet-convolution proof of Section 4 gives the exact error
+decomposition
+\[
+B(D)+2C_2
+=
+\sum_{d\le D}h_2(d)\left(I_d(D/d)+\frac1d\right)
++\sum_{d>D}\frac{h_2(d)}{d},
+\]
+where \(h_2=f_2*1\) and
+\(I_d(y)=\sum_{e\le y}\mu(e)\log(de)/(de)\).
+The second sum is a *signed* tail. Numerically it is tiny: for \(n=2\),
+\[
+\left|\sum_{d>X}\frac{h_2(d)}{d}\right|\le 3\cdot10^{-5}
+\qquad(10^3\le X\le10^6),
+\]
+whereas the absolute tail \(\sum_{d>X}|h_2(d)|/d\) is about \(0.2\) at
+\(X=10^3\). This cancellation is the reason the numerical error
+\(B(D)+2C_2\) is so small.
+
+For the first sum, split at \(\sqrt D\). On \(d\le\sqrt D\) use a bound
+\[
+|I_d(y)+1/d|\le\frac{1+\log d}{d}\,\epsilon(y),
+\qquad
+\epsilon(y)=\sup_{t\ge y}\left(|M_1(t)|+|M_2(t)+1|\right),
+\]
+with \(M_1(t)=\sum_{e\le t}\mu(e)/e\) and
+\(M_2(t)=\sum_{e\le t}\mu(e)\log e/e\). On \(d>\sqrt D\), use the signed
+tail. Under GRH one has
+\[
+\epsilon(y)=O\!\left(y^{-1/2}\log^2 y\right),
+\]
+and the signed tail is expected to satisfy
+\(\sum_{d>X}h_2(d)/d=O(X^{-1/2+\varepsilon})\) by the same contour
+argument. This suggests an error \(O(D^{-1/4+\varepsilon})\); we have
+not carried out the explicit constants or the signed-tail estimate here.
+For \(D\ge10^6\) this would be below \(0.01\) if the constants are
+controlled, which would give
+\[
+B(D)\le-2C_2+0.01=-1.3103\ldots
+\]
+and hence the envelope \(B(D)+R_{\max}(D)<-1\). The finite range
+\(D\le10^6\) is already covered by the scan. Deriving the explicit GRH
+constants (or an unconditional explicit zero-free-region version) is the
+remaining analytic task; it is not carried out here.
+
 The inequality
 \[
 R(n,D)\le R_{\max}(D)
