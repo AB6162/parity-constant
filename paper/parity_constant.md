@@ -499,7 +499,15 @@ lemmas:
 
 1. **Middle primes are harmless:** \(R(S,D)\le0\) for every
    \(S\subseteq[11,D/10]\), in the range where the middle primes do not
-   couple with \(L\).
+   couple with \(L\). For a single prime \(p>\sqrt D\), this is the
+   inequality
+   \[
+   \frac{\log(D/x)}{12}+B(x)\le0,\qquad x=D/p\in[10,D/11],
+   \]
+   so the lemma reduces to a uniform upper bound for the odd sum \(B(x)\).
+   Numerically \(B(x)\le-1.254\) for \(x\ge59\), which is more than enough
+   in the range \(D\le4.4\cdot10^7\); proving such a bound is the
+   analytic input that remains.
 2. **Small-prime trade-off:** for each \(S\subseteq\{3,5,7\}\), the sum of
    \(R(S,D)\) and the maximal coupled large-prime contribution is at most
    \(R_{\max}(D)\).
