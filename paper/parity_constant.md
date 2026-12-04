@@ -462,7 +462,7 @@ The following finite facts were verified by the scanner:
 - \(R(n,D(n))\le R_{\max}(D(n))\) for every even \(n\le10^8\)
   (no violations).
 - \(B(D)+R_{\max}(D)\le -1.0820088968\) for \(59\le D\le1000\), with
-  equality at \(D=95\). For \(D\ge427\) the maximum is
+  equality at \(D=95\). For \(427\le D\le3000\) the maximum is
   \(-1.2091374134\) at \(D=553\). Random tests with \(D\le10^5\) also
   satisfy the correction-domination inequality.
 
@@ -505,9 +505,9 @@ lemmas:
    \frac{\log(D/x)}{12}+B(x)\le0,\qquad x=D/p\in[10,D/11],
    \]
    so the lemma reduces to a uniform upper bound for the odd sum \(B(x)\).
-   Numerically \(B(x)\le-1.254\) for \(x\ge59\), which is more than enough
-   in the range \(D\le4.4\cdot10^7\); proving such a bound is the
-   analytic input that remains.
+   Numerically \(B(x)\le-1.254\) for \(59\le x\le2\cdot10^7\), which is
+   more than enough in the range \(D\le4.4\cdot10^7\); proving such a
+   uniform bound is the analytic input that remains.
 2. **Small-prime trade-off:** for each \(S\subseteq\{3,5,7\}\), the sum of
    \(R(S,D)\) and the maximal coupled large-prime contribution is at most
    \(R_{\max}(D)\).
