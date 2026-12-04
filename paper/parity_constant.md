@@ -46,7 +46,7 @@ is the twin prime constant. For \(n=1\) the product contains the factor \(p=2\),
 The proof uses a Dirichlet convolution, the classical prime number theorem estimates
 \(\sum_{m\le y}\mu(m)/m\to0\) and \(\sum_{m\le y}\mu(m)\log m/m\to-1\), and dominated
 convergence. The note also discusses the Goldbach parity inequality
-\(S(n,D(n))<-1\). We verify it exhaustively for every even \(n\le10^8\), and we
+\(S(n,D(n))<-1\). We verify it exhaustively for every even \(n\le3\cdot10^8\), and we
 reduce the remaining tail to a combinatorial **correction-domination conjecture**,
 which is supported by the same computation and by random tests but is not proved here.
 
@@ -351,8 +351,8 @@ C_e(D)=\sum_{\substack{d\le D\\ e\mid d}}\mu(d)\frac{\log d}{\phi(d)}.
 \tag{5.1}
 \]
 
-A compiled scanner (`numerics/scan_parity_fast.cs`) checked all \(49\,975\,000\) even \(n\) with
-\(50000<n\le10^8\). The minimum of \(-S\) is still
+A compiled scanner (`numerics/scan_parity_fast.cs`) checked all \(149\,975\,000\) even \(n\) with
+\(50000<n\le3\cdot10^8\). The minimum of \(-S\) is still
 \[
 1.103046716136\ldots
 \quad\text{at}\quad
@@ -459,9 +459,9 @@ kept.
 
 The following finite facts were verified by the scanner:
 
-- \(R(n,D(n))\le R_{\max}(D(n))\) for every even \(n\le10^8\)
+- \(R(n,D(n))\le R_{\max}(D(n))\) for every even \(n\le3\cdot10^8\)
   (no violations).
-- \(B(D)+R_{\max}(D)\le -1.0820088968\) for \(59\le D\le1000\), with
+- \(B(D)+R_{\max}(D)\le -1.0820088968\) for \(59\le D\le1518\), with
   equality at \(D=95\). For \(427\le D\le3000\) the maximum is
   \(-1.2091374134\) at \(D=553\). Random tests with \(D\le10^5\) also
   satisfy the correction-domination inequality.
@@ -528,8 +528,8 @@ holds for all even \(n\) and all \(D\ge59\), then
 S(n,D)\le B(D)+R_{\max}(D)<-1,
 \]
 which would prove the finite inequality (1.3) for every even \(n>50000\).
-The finite range \(n\le10^8\) is already verified exhaustively; the open
-part is the tail \(n>10^8\), where \(D>1000\) and the correction
+The finite range \(n\le3\cdot10^8\) is already verified exhaustively; the open
+part is the tail \(n>3\cdot10^8\), where \(D>1500\) and the correction
 \(R_{\max}(D)\) is small.
 
 This is numerical and structural evidence, not a proof for all \(n\).
@@ -546,17 +546,17 @@ This is numerical and structural evidence, not a proof for all \(n\).
 
 **Numerically verified, not proved:**
 
-- The finite-\(D\) inequality \(S(n,D(n))<-1\) for all even \(n\le10^8\);
+- The finite-\(D\) inequality \(S(n,D(n))<-1\) for all even \(n\le3\cdot10^8\);
   the worst case is \(n=185074\), \(D=96\), with \(S=-1.103046716\ldots\).
 - The correction-domination inequality \(R(n,D(n))\le R_{\max}(D(n))\) for
-  all even \(n\le10^8\), and for random tests up to \(D=10^5\).
+  all even \(n\le3\cdot10^8\), and for random tests up to \(D=10^5\).
 - The one-variable bound \(B(D)+R_{\max}(D)<-1\) for \(59\le D\le10^5\),
   with maximum \(-1.0820088968\) at \(D=95\).
 
 **Not proved:**
 
 - The correction-domination conjecture (5.9) for all \(n,D\).
-- The inequality \(S(n,D(n))<-1\) for all even \(n>10^8\).
+- The inequality \(S(n,D(n))<-1\) for all even \(n>3\cdot10^8\).
 - Goldbach.
 
 ---

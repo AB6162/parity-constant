@@ -48,15 +48,15 @@ Goldbach parity barrier, and the numerical verification. It is not a proof of Go
   standard form \(\sum_{m\le y}\mu(m)/m\to0\) and
   \(\sum_{m\le y}\mu(m)\log m/m\to-1\).
 - **Numerically verified:** the odd-sum limit, the general formula for selected \(n\), and the
-  finite Goldbach parity inequality for all even \(n\le10^8\). The worst case is still
+  finite Goldbach parity inequality for all even \(n\le3\cdot10^8\). The worst case is still
   \(n=185074\), \(D=96\), with \(S=-1.103046716\ldots\).
 - **New structural reduction:** an exact prime decomposition of \(S(n,D)\) and a
   *correction-domination conjecture* \(R(n,D)\le R_{\max}(D)\), verified exhaustively for all
-  even \(n\le10^8\) and by random tests up to \(D=10^5\). Together with the verified envelope
+  even \(n\le3\cdot10^8\) and by random tests up to \(D=10^5\). Together with the verified envelope
   \(B(D)+R_{\max}(D)\le-1.0820088968\) for \(D\ge59\), this would prove the finite inequality
   for all \(n\).
 - **Not proved here:** the correction-domination conjecture, the finite-\(D\) Goldbach parity
-  inequality \(S(n,D(n))<-1\) for all even \(n>10^8\), and therefore **not** Goldbach.
+  inequality \(S(n,D(n))<-1\) for all even \(n>3\cdot10^8\), and therefore **not** Goldbach.
 
 This is a research note, not a peer-reviewed paper and not a proof of Goldbach.
 

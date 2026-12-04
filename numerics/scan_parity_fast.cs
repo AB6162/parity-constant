@@ -12,7 +12,7 @@
 // Run:
 //     scan_parity_fast.exe 100000000
 //
-// Verified output for NMAX = 10^8:
+// Verified output for NMAX = 3*10^8:
 //     best = -1.103046716136 at n = 185074, D = 96.
 using System;
 using System.Diagnostics;
