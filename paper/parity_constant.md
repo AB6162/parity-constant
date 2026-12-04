@@ -78,8 +78,8 @@ S(n,D(n))<-1.
 \]
 
 This inequality is a step in the short-divisor route to Goldbach. The asymptotic formula (1.1)
-shows that the limit is at most \(-2C_2=-1.3203\ldots\), so the inequality has an asymptotic
-margin of about \(0.32\). Formula (1.1) does **not** prove (1.3) for the coupled choice
+shows that for even \(n\) the limit is at most \(-2C_2=-1.3203\ldots\), so the inequality has an
+asymptotic margin of about \(0.32\). Formula (1.1) does **not** prove (1.3) for the coupled choice
 \(D=D(n)\), and therefore does not prove Goldbach.
 
 The integer definition (1.2) is the one used in the Goldbach reduction and in the numerical

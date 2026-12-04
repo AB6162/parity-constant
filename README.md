@@ -32,7 +32,7 @@ the **twin prime constant**. For \(n=1\) the product contains the factor \(p=2\)
 
 ## Status
 
-- **Proved in the note:** the general formula above, assuming the prime number theorem in the
+- **Proved in the note:** the general formula above, using the prime number theorem in the
   standard form \(\sum_{m\le y}\mu(m)/m\to0\) and
   \(\sum_{m\le y}\mu(m)\log m/m\to-1\).
 - **Numerically verified:** the odd-sum limit, the general formula for selected \(n\), and the
