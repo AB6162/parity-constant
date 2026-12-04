@@ -465,6 +465,13 @@ The following finite facts were verified by the scanner:
   \(-1.2091374134\) at \(D=553\). Random tests with \(D\le10^5\) also
   satisfy the correction-domination inequality.
 
+The domination is not a local monotonicity. For example, at \(D=63\) the
+set \(P=\{3,5,7,11,13\}\) has \(R=0.326329\ldots\), while removing any
+single prime *decreases* \(R\); nevertheless \(R\le R_{\max}(63)\). Thus
+(5.9) is a genuine global inequality comparing all prime configurations
+with the extremal large-prime configuration, not a consequence of deleting
+small primes one at a time.
+
 The inequality
 \[
 R(n,D)\le R_{\max}(D)
