@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this note, please cite it as below."
+title: "The parity constant: a Möbius–totient sum and the twin prime constant"
+authors:
+  - family-names: "Blackburn"
+    given-names: "Alejandro"
+    alias: "AB6162"
+date-released: "2026-12-04"
+url: "https://github.com/AB6162/parity-constant"
+abstract: >-
+  We prove that the odd Möbius–totient logarithmic sum tends to minus twice the
+  twin prime constant, and discuss its relation to the Goldbach parity barrier.
