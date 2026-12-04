@@ -30,6 +30,18 @@ C_2=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)
 the **twin prime constant**. For \(n=1\) the product contains the factor \(p=2\),
 \(1-1/(2-1)^2=0\), so the full sum tends to \(0\).
 
+## Status and novelty
+
+The identity
+\[
+C_2=\sum_{\substack{d\ge1\ d\ \mathrm{odd}}}rac{\mu(d)}{\phi(d)^2}
+\]
+is classical (OEIS A005597; Bruckman, 2001), and the full log-weighted sum is a standard
+exercise. The general-\(n\) limit proved in the note is an elementary consequence of the prime
+number theorem and Möbius inversion; we have not found this exact statement in the literature,
+but it may be folklore. The contribution here is the explicit formula, its connection to the
+Goldbach parity barrier, and the numerical verification. It is not a proof of Goldbach.
+
 ## Status
 
 - **Proved in the note:** the general formula above, using the prime number theorem in the

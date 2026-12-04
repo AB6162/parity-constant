@@ -48,6 +48,17 @@ The proof uses a Dirichlet convolution, the classical prime number theorem estim
 convergence. The note also discusses the Goldbach parity inequality
 \(S(n,D(n))<-1\), which is **not** proved here.
 
+**Status and novelty.** The identity
+\[
+C_2=\sum_{\substack{d\ge1\ d\ \mathrm{odd}}}rac{\mu(d)}{\phi(d)^2}
+\]
+is classical (OEIS A005597; Bruckman, 2001), and the full log-weighted sum
+\(\sum\mu(n)\log n/\phi(n)	o0\) is a standard exercise (Montgomery–Vaughan). The general-\(n\)
+log-weighted limit proved here is an elementary consequence of the prime number theorem and
+Möbius inversion; we have not found this exact statement in the literature, but it may be
+folklore. The contribution of this note is the explicit statement, the connection to the
+Goldbach parity barrier, and the numerical verification. It is not a proof of Goldbach.
+
 ---
 
 ## 1. Introduction and statement
