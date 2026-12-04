@@ -8,5 +8,8 @@ authors:
 date-released: "2026-12-04"
 url: "https://github.com/AB6162/parity-constant"
 abstract: >-
-  We prove that the odd Möbius–totient logarithmic sum tends to minus twice the
-  twin prime constant, and discuss its relation to the Goldbach parity barrier.
+  We prove that the truncated Möbius–totient sum
+  sum_{d <= D, (d,n)=1} mu(d) log(d)/phi(d) converges to
+  -n/phi(n) prod_{p not dividing n} (1 - 1/(p-1)^2). The odd case n=2 gives
+  minus twice the twin prime constant and the full case n=1 gives zero. We discuss
+  the relation to the Goldbach parity barrier.

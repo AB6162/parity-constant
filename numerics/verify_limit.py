@@ -54,7 +54,7 @@ def main():
     print(f"target -2*C2 = {target:.15f}")
     print(f"{'D':>10} {'B(D) odd':>18} {'B(D)-target':>18} {'full sum':>18}")
     d = 1
-    while d <= n:
+    while d < n:
         print(f"{d:>10} {odd[d]:>18.12f} {odd[d] - target:>18.12f} {full[d]:>18.12f}")
         d *= 10
     print(f"{n:>10} {odd[n]:>18.12f} {odd[n] - target:>18.12f} {full[n]:>18.12f}")

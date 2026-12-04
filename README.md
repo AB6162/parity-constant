@@ -1,98 +1,102 @@
 # The parity constant
 
-### A Möbius–totient sum, the twin prime constant, and a parity barrier
+### A Möbius–totient sum, the twin prime constant, and the Goldbach parity barrier
 
-This repository contains a mathematical note and numerical verification for the identity
+This repository contains a research note and numerical verification for the identity
 
 \[
 \boxed{
-\sum_{\substack{n\le x\\ n\ \mathrm{odd}}}
-\mu(n)\frac{\log n}{\phi(n)}
-\;\longrightarrow\;
--2C_2
-\qquad (x\to\infty)
+\lim_{D\to\infty}
+\sum_{\substack{d\le D\\(d,n)=1}}
+\mu(d)\frac{\log d}{\phi(d)}
+=
+-\frac{n}{\phi(n)}
+\prod_{p\nmid n}\left(1-\frac{1}{(p-1)^2}\right).
 }
 \]
 
-where
+For \(n=2\) this is the odd sum
 
 \[
+\sum_{\substack{d\le D\\ d\ \mathrm{odd}}}
+\mu(d)\frac{\log d}{\phi(d)}
+\longrightarrow
+-2C_2,
+\qquad
 C_2=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)
 =0.660161815846869\ldots
 \]
 
-is the **twin prime constant**.
-
-Equivalently, the full sum over all \(n\) converges to \(0\):
-
-\[
-\sum_{n\le x}\mu(n)\frac{\log n}{\phi(n)}\longrightarrow 0,
-\]
-
-because the Euler product contains the factor \(p=2\),
-
-\[
-1-\frac{1}{(2-1)^2}=0.
-\]
-
-The odd sum keeps the \(p>2\) factors, hence \(-2C_2\).
+the **twin prime constant**. For \(n=1\) the product contains the factor \(p=2\),
+\(1-1/(2-1)^2=0\), so the full sum tends to \(0\).
 
 ## Status
 
-- **Proved in the note:** the limit above, assuming the prime number theorem in the standard form
-  \(\sum_{n\le x}\mu(n)=o(x)\).
-- **Numerically verified:** the partial sums approach \(-2C_2\); the worst finite case of the related
-  Goldbach parity inequality is \(n=185074\), \(D=96\).
+- **Proved in the note:** the general formula above, assuming the prime number theorem in the
+  standard form \(\sum_{m\le y}\mu(m)/m\to0\) and
+  \(\sum_{m\le y}\mu(m)\log m/m\to-1\).
+- **Numerically verified:** the odd-sum limit, the general formula for selected \(n\), and the
+  finite Goldbach parity inequality for all even \(n\le10^7\).
 - **Not proved here:** the finite-\(D\) Goldbach parity inequality
-  \(S(n,D(n))<-1\), and therefore **not** Goldbach. The general-\(n\) asymptotic formula for
-  \(S(n,D)\) is stated as a conjecture with numerical evidence.
+  \(S(n,D(n))<-1\), and therefore **not** Goldbach.
 
 This is a research note, not a peer-reviewed paper and not a proof of Goldbach.
 
-## The main proof in one paragraph
+## The proof in one paragraph
 
 Write
 
 \[
-\frac{1}{\phi(n)}=\frac1n\sum_{d\mid n}\frac{\mu^2(d)}{\phi(d)}.
-\]
-
-After swapping sums, the odd sum becomes a diagonal sum over \(d\) of Möbius sums
-\(M_d(x/d)\) and \(L_d(x/d)\). Two uniform bounds,
-
-\[
-|M_d(y)|\le C\frac{d}{\phi(d)},
+f_n(m)=
+\begin{cases}
+\mu(m)\,m/\phi(m), & (m,n)=1,\\
+0, & (m,n)>1,
+\end{cases}
 \qquad
-|E_d(y)|:=|L_d(y)+2d/\phi(d)|\le C'\frac{d^{3/2}}{\phi(d)},
+h_n=f_n*1,
 \]
 
-make the diagonal sum uniformly dominated. The key estimate for the second bound is
+so that \(f_n=h_n*\mu\) by Möbius inversion. Then
 
 \[
-\sum_{g\mid d}\frac{g^{1/2}}{\phi(g)}
-\le
-\alpha\frac{d^{3/2}}{\phi(d)},
-\qquad
-\alpha=\frac{1+\sqrt2}{2\sqrt2}=0.853553\ldots<1,
+S(n,D)
+=
+\sum_{d\le D}h_n(d)
+\sum_{e\le D/d}\mu(e)\frac{\log(de)}{de}.
 \]
 
-proved by a product over prime powers. Dominated convergence then gives
+The inner sum tends to \(-1/d\) by the prime number theorem, and the outer sum is dominated by
+the absolutely convergent series
 
 \[
-\lim_{x\to\infty}
-\sum_{\substack{n\le x\\ n\ \mathrm{odd}}}
-\mu(n)\frac{\log n}{\phi(n)}
+\sum_{d\ge1}\frac{|h_n(d)|(1+\log d)}{d}<\infty.
+\]
+
+Therefore
+
+\[
+\lim_{D\to\infty}S(n,D)
 =
--2\sum_{\substack{d\ge1\\ d\ \mathrm{odd}}}\frac{\mu(d)}{\phi(d)^2}
+-\sum_{d\ge1}\frac{h_n(d)}{d}.
+\]
+
+The Dirichlet series is evaluated by its Euler product:
+
+\[
+\sum_{d\ge1}\frac{h_n(d)}{d}
 =
--2\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right).
+\prod_{p\mid n}\left(1+\frac{1}{p-1}\right)
+\prod_{p\nmid n}\left(1-\frac{1}{(p-1)^2}\right)
+=
+\frac{n}{\phi(n)}
+\prod_{p\nmid n}\left(1-\frac{1}{(p-1)^2}\right).
 \]
 
 See [`paper/parity_constant.md`](paper/parity_constant.md) for the full proof.
 
 ## Numerical verification
 
-`numerics/verify_limit.py` computes the partial sums and compares them with \(-2C_2\):
+The odd sum approaches \(-2C_2=-1.3203236316\ldots\):
 
 | \(D\) | \(B(D)\) | \(B(D)+2C_2\) |
 |---:|---:|---:|
@@ -102,15 +106,24 @@ See [`paper/parity_constant.md`](paper/parity_constant.md) for the full proof.
 | \(10^6\) | \(-1.317102\) | \(0.003222\) |
 | \(10^7\) | \(-1.319051\) | \(0.001272\) |
 
-`numerics/scan_parity.py` checks the finite Goldbach parity inequality
+The general formula for selected \(n\) at \(D=10^6\):
+
+| \(n\) | formula | \(S(n,10^6)\) |
+|---|---:|---:|
+| \(6\) | \(-2.640647\) | \(-2.639446\) |
+| \(74\) | \(-1.358047\) | \(-1.355240\) |
+| \(202\) | \(-1.333660\) | \(-1.331014\) |
+| \(185074\) | \(-1.416477\) | \(-1.414910\) |
+
+The finite Goldbach parity inequality
 
 \[
 S(n,D(n))<-1,
 \qquad
-D(n)=\left\lfloor\sqrt{n/\sqrt{\sqrt n}}\right\rfloor,
+D(n)=\operatorname{isqrt}\!\left(n\ \operatorname{div}\ \operatorname{isqrt}(\operatorname{isqrt}(n))\right),
 \]
 
-for all even \(n\le 10^7\). The minimum of \(-S\) is
+was checked for all even \(n\le10^7\). The minimum of \(-S\) is
 
 \[
 1.103046716\ldots
@@ -118,7 +131,9 @@ for all even \(n\le 10^7\). The minimum of \(-S\) is
 n=185074=2\cdot37\cdot41\cdot61,\quad D=96.
 \]
 
-This is numerical evidence, not a proof for all \(n\).
+This is numerical evidence, not a proof for all \(n\). The real-valued shorthand
+\(\lfloor\sqrt{n/\sqrt{\sqrt n}}\rfloor\) gives \(94\) for this \(n\); the integer definition
+above is the one used in the Goldbach reduction and in the code.
 
 ## Reproducing
 
@@ -126,27 +141,19 @@ Requirements: Python 3 with NumPy.
 
 ```bash
 python3 numerics/verify_limit.py 1000000
+python3 numerics/verify_general.py 1000000
 python3 numerics/scan_parity.py 10000000
 ```
 
-The first script is a direct sum; the second uses the exact inclusion–exclusion formula
-over the odd prime factors of \(n\).
+The first two scripts use direct sums; the third uses the exact inclusion–exclusion formula over
+the prime factors of \(n\).
 
 ## Caveats
 
-- The proof uses the prime number theorem (equivalently, the Mertens estimate
-  \(\sum_{n\le x}\mu(n)=o(x)\)) for the base cases of the two uniform lemmas.
+- The proof uses the classical prime number theorem estimates (Landau's theorem) for the Möbius
+  function. These are standard but are not formalized in Mathlib, so this is not a Lean proof.
 - The finite-range inequality \(S(n,D(n))<-1\) is verified numerically but not proved.
-- The general-\(n\) limit formula
-
-\[
-\lim_{D\to\infty}S(n,D)
-=-\frac{n}{\phi(n)}
-\prod_{\substack{p\nmid n\\p>2}}\left(1-\frac{1}{(p-1)^2}\right)
-\]
-
-is stated as a conjecture; it is supported by high-precision computations but is not proved in
-this note.
+- Goldbach is not proved.
 
 ## Author
 

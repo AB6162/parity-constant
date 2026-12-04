@@ -1,25 +1,37 @@
-# The parity constant
-
-### A Möbius–totient sum and the twin prime constant
+# A Möbius–totient sum, the twin prime constant, and the Goldbach parity barrier
 
 **Alejandro Blackburn** (AB6162)
 
-*Research note, 4 December 2026*
+*Research note — 4 December 2026*
 
 ---
 
 ## Abstract
 
-Let \(\mu\) be the Möbius function, \(\phi\) Euler's totient, and
+For integers \(n\ge1\) and \(D\ge1\), put
 
 \[
-B(x)=\sum_{\substack{n\le x\\ n\ \mathrm{odd}}}\mu(n)\frac{\log n}{\phi(n)}.
+S(n,D)=\sum_{\substack{d\le D\\(d,n)=1}}\mu(d)\frac{\log d}{\phi(d)},
 \]
 
-We prove
+where \(\mu\) is the Möbius function and \(\phi\) Euler's totient. We prove
 
 \[
-\lim_{x\to\infty}B(x)=-2C_2,
+\boxed{
+\lim_{D\to\infty}S(n,D)
+=
+-\frac{n}{\phi(n)}
+\prod_{p\nmid n}\left(1-\frac{1}{(p-1)^2}\right).
+}
+\tag{1.1}
+\]
+
+For \(n=2\) this gives the odd sum
+
+\[
+\sum_{\substack{d\le D\\ d\ \mathrm{odd}}}\mu(d)\frac{\log d}{\phi(d)}
+\longrightarrow
+-2C_2,
 \]
 
 where
@@ -28,505 +40,331 @@ where
 C_2=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)=0.660161815846869\ldots
 \]
 
-is the twin prime constant. The proof uses a Möbius–totient rearrangement, two uniform bounds
-for Möbius sums over divisors, and dominated convergence. The only external analytic input is the
-prime number theorem in the form \(\sum_{n\le x}\mu(n)=o(x)\).
+is the twin prime constant. For \(n=1\) the product contains the factor \(p=2\),
+\(1-1/(2-1)^2=0\), and the full sum tends to \(0\).
 
-We also state, with numerical evidence but without proof, the general-\(n\) limit formula and the
-finite-\(D\) inequality relevant to the Goldbach parity barrier.
+The proof uses a Dirichlet convolution, the classical prime number theorem estimates
+\(\sum_{m\le y}\mu(m)/m\to0\) and \(\sum_{m\le y}\mu(m)\log m/m\to-1\), and dominated
+convergence. The note also discusses the Goldbach parity inequality
+\(S(n,D(n))<-1\), which is **not** proved here.
 
 ---
 
-## 1. Introduction
+## 1. Introduction and statement
 
-The sum \(B(x)\) is the odd part of
+The sum \(S(n,D)\) is a truncated Möbius–totient sum with a logarithmic weight. For \(n=1\) it is
+the full sum; for \(n=2\) it is the sum over odd \(d\), because \((d,2)=1\) is equivalent to
+\(d\) odd.
 
-\[
-F(x)=\sum_{n\le x}\mu(n)\frac{\log n}{\phi(n)}.
-\]
+The main result is the general asymptotic formula (1.1). The special case \(n=2\) gives the
+odd sum and the twin prime constant. The case \(n=1\) gives the classical full-sum identity
+\(0\).
 
-The full sum is known to tend to \(0\) (this is a classical exercise in Montgomery–Vaughan,
-*Multiplicative Number Theory I*, and follows from the prime number theorem). The odd part is
-different: the even terms cancel most of it, and the odd part tends to \(-2C_2\).
-
-The constant \(C_2\) is the twin prime constant. The identity above is, to our knowledge, not in
-the standard literature; it gives a new explicit link between the parity of the number of prime
-factors and the twin prime constant.
-
-### 1.1. Relation to the Goldbach parity barrier
+### 1.1. Relation to Goldbach
 
 For even \(n\) and
 
 \[
-D(n)=\left\lfloor\sqrt{n/\sqrt{\sqrt n}}\right\rfloor,
+D(n)=\operatorname{isqrt}\!\left(n\ \operatorname{div}\ \operatorname{isqrt}(\operatorname{isqrt}(n))\right),
+\tag{1.2}
 \]
 
-the Goldbach parity sum is
-
-\[
-S(n,D)=\sum_{\substack{d\le D\\(d,n)=1}}\mu(d)\frac{\log d}{\phi(d)}.
-\]
-
-The inequality \(S(n,D(n))<-1\) is the parity hypothesis used in the short-divisor route to
-Goldbach (`R2.H2.R1.H1` in the Left to Solve reduction tree). The limit theorem of this note is
-the asymptotic counterpart of that inequality. It does **not** prove the finite-\(D\) inequality,
-and therefore does not prove Goldbach.
-
----
-
-## 2. Notation and the prime number theorem input
-
-Let
-
-\[
-M_d(y)=\sum_{\substack{m\le y\\(m,d)=1\\ m\ \mathrm{odd}}}\frac{\mu(m)}{m},
-\qquad
-L_d(y)=\sum_{\substack{m\le y\\(m,d)=1\\ m\ \mathrm{odd}}}\frac{\mu(m)\log m}{m},
-\]
-
-for odd \(d\). We write
-
-\[
-\ell_d=-2\frac{d}{\phi(d)},
-\qquad
-E_d(y)=L_d(y)-\ell_d.
-\]
-
-We use the prime number theorem in the form
-
-\[
-\sum_{m\le y}\mu(m)=o(y).
-\tag{PNT}
-\]
-
-By partial summation, \(M_1(y)\to0\). The same estimate for the odd part gives
-\(M_1^{\mathrm{odd}}(y)\to0\). The limit \(L_1^{\mathrm{odd}}(y)\to-2\) follows from the
-Dirichlet series computation in §5.
-
----
-
-## 3. The Möbius–totient rearrangement
-
-We use the identity
-
-\[
-\frac{1}{\phi(n)}=\frac1n\sum_{d\mid n}\frac{\mu^2(d)}{\phi(d)}.
-\tag{3.1}
-\]
-
-For odd \(n\),
-
-\[
-B(x)=\sum_{\substack{n\le x\\ n\ \mathrm{odd}}}\mu(n)\frac{\log n}{n}
-\sum_{d\mid n}\frac{\mu^2(d)}{\phi(d)}.
-\]
-
-Swapping the sums and writing \(n=d m\) with \((d,m)=1\) (the terms with \((d,m)>1\) vanish
-because \(\mu(dm)=0\) unless \((d,m)=1\)):
-
-\[
-B(x)=\sum_{\substack{d\le x\\ d\ \mathrm{odd}}}
-\frac{\mu(d)}{d\phi(d)}
-\left(\log d\;M_d(x/d)+L_d(x/d)\right).
-\tag{3.2}
-\]
-
-This is the key diagonal representation. In the opposite direction, Möbius inversion gives the
-recursions
-
-\[
-M_d(y)=\sum_{g\mid d}\frac1g M_g(y/g),
-\tag{3.3}
-\]
-
-\[
-L_d(y)=\sum_{g\mid d}\frac1g\left(\log g\;M_g(y/g)+L_g(y/g)\right).
-\tag{3.4}
-\]
-
-Since \(\ell_d=-2d/\phi(d)\) satisfies \(\ell_d=\sum_{g\mid d}\ell_g/g\) (because
-\(\sum_{g\mid d}1/\phi(g)=d/\phi(d)\)), the error satisfies
-
-\[
-E_d(y)=\sum_{g\mid d}\frac1g\left(\log g\;M_g(y/g)+E_g(y/g)\right).
-\tag{3.5}
-\]
-
----
-
-## 4. First uniform bound
-
-**Lemma 4.1.** There is an absolute constant \(C>0\) such that for every odd \(d\) and every
-\(y\ge1\),
-
-\[
-|M_d(y)|\le C\frac{d}{\phi(d)}.
-\]
-
-**Proof.** For \(d=1\), \(M_1(y)\to0\) by (PNT), hence \(|M_1(y)|\le C\) for some \(C\).
-
-For \(d>1\), use (3.3) and induction on the lexicographic pair \((d,y)\). For \(g<d\) the
-induction hypothesis applies; for \(g=d\) the argument is \(y/d<y\), so the same \(d\) at a
-smaller \(y\) is allowed. Thus
-
-\[
-|M_d(y)|
-\le C\sum_{g\mid d}\frac1g\frac{g}{\phi(g)}
-=C\sum_{g\mid d}\frac1{\phi(g)}
-=C\frac{d}{\phi(d)}.
-\]
-
-The last identity is
-
-\[
-\sum_{g\mid d}\frac1{\phi(g)}
-=\prod_{p\mid d}\left(1+\frac1{p-1}\right)
-=\prod_{p\mid d}\frac{p}{p-1}
-=\frac{d}{\phi(d)}.
-\]
-
-\(\square\)
-
----
-
-## 5. The limit of \(L_d\)
-
-For odd \(d\), the Dirichlet series of \(m\mapsto\mu(m)/\phi(m)\) over odd \(m\) coprime to \(d\)
-is
-
-\[
-G_d(s)=\sum_{\substack{m\ \mathrm{odd}\\(m,d)=1}}\frac{\mu(m)}{m^s}
-=
-\frac{1}{1-2^{-s}}\frac{1}{\zeta(s)}
-\prod_{p\mid d}(1-p^{-s})^{-1}.
-\tag{5.1}
-\]
-
-At \(s=1\), \(1/\zeta(s)\) has a simple zero. The derivative at \(s=1\) is
-
-\[
-G_d'(1)=\frac{1}{1-1/2}\prod_{p\mid d}(1-1/p)^{-1}
-=2\frac{d}{\phi(d)}.
-\]
-
-Since \(L_d(y)=-\sum_{m\le y,(m,d)=1,m\ \mathrm{odd}}\mu(m)\log m/m\), the limit is
-
-\[
-\ell_d=-G_d'(1)=-2\frac{d}{\phi(d)}.
-\]
-
-The convergence of the partial sums follows from the standard Abelian theorem for Dirichlet
-series (or from the PNT with a logarithmic weight). This gives
-
-\[
-L_d(y)\to\ell_d,
-\qquad
-E_d(y)\to0.
-\tag{5.2}
-\]
-
-In particular, for \(d=1\), \(L_1^{\mathrm{odd}}(y)\to-2\).
-
----
-
-## 6. Second uniform bound
-
-**Lemma 6.1.** There is an absolute constant \(C'>0\) such that for every odd \(d\) and every
-\(y\ge1\),
-
-\[
-|E_d(y)|\le C'\frac{d^{3/2}}{\phi(d)}.
-\]
-
-**Proof.** For \(d=1\), \(E_1(y)\to0\), so \(|E_1(y)|\le C_0\) for some \(C_0\).
-
-For \(d>1\), use (3.5), Lemma 4.1 and the induction hypothesis. For \(g<d\) and for \(g=d\)
-with a smaller argument,
-
-\[
-|E_d(y)|
-\le C_0
-+C\log d\frac{d}{\phi(d)}
-+C'\sum_{g\mid d}\frac{g^{1/2}}{\phi(g)}.
-\tag{6.1}
-\]
-
-We need the divisor estimate
-
-\[
-\sum_{g\mid d}\frac{g^{1/2}}{\phi(g)}
-\le
-\alpha\frac{d^{3/2}}{\phi(d)},
-\qquad
-\alpha=\frac{1+\sqrt2}{2\sqrt2}=0.853553\ldots<1.
-\tag{6.2}
-\]
-
-**Proof of (6.2).** The function \(g^{1/2}/\phi(g)\) is multiplicative. Writing
-\(d=\prod p^{a_p}\),
-
-\[
-\sum_{g\mid d}\frac{g^{1/2}}{\phi(g)}
-=
-\prod_{p^a\|d}
-\left(1+\sum_{j=1}^a\frac{p^{j/2}}{\phi(p^j)}\right).
-\]
-
-The ratio to \(d^{3/2}/\phi(d)\) is \(\prod_{p^a\|d}R_p(a)\), where
-
-\[
-R_p(a)=
-\frac{(p-1)+\sum_{j=1}^a p^{1-j/2}}{p^{a/2+1}}.
-\]
-
-For \(a=1\),
-
-\[
-R_p(1)=\frac{p-1+\sqrt p}{p^{3/2}},
-\]
-
-which is decreasing for \(p\ge2\), with maximum at \(p=2\):
-
-\[
-R_2(1)=\frac{1+\sqrt2}{2\sqrt2}=\alpha.
-\]
-
-For \(a=2\),
-
-\[
-R_p(2)=\frac1p+\frac1{p^{3/2}},
-\]
-
-also decreasing, with maximum \(\alpha\) at \(p=2\).
-
-For \(a\ge3\), \(R_p(a)\) is decreasing in \(a\); indeed
-\(R_p(a)\le R_p(3)=1/p^{3/2}+1/p^2+1/p^3\le R_2(3)=0.7286<\alpha\).
-Hence \(R_p(a)\le\alpha\) for all \(p,a\). Since \(\alpha<1\), the product over primes is
-\(\le\alpha\). This proves (6.2). \(\square\)
-
-Substituting (6.2) into (6.1):
-
-\[
-|E_d(y)|
-\le
-C_0+C\log d\frac{d}{\phi(d)}
-+\alpha C'\frac{d^{3/2}}{\phi(d)}.
-\]
-
-We want this \(\le C'd^{3/2}/\phi(d)\), which holds if
-
-\[
-C_0\frac{\phi(d)}{d}+C\log d
-\le
-C'(1-\alpha)\sqrt d.
-\]
-
-Since \(\phi(d)/d\le1\) and \(\log d\le\sqrt d\) for \(d\ge2\), it is enough to choose
-
-\[
-C'\ge\frac{C+C_0/\sqrt2}{1-\alpha}
-\]
-
-and \(C'\ge1/\sqrt2\). This closes the induction. \(\square\)
-
----
-
-## 7. Dominated convergence
-
-From (3.2),
-
-\[
-B(x)=\sum_{\substack{d\le x\\ d\ \mathrm{odd}}}
-\frac{\mu(d)}{d\phi(d)}
-\left(\log d\;M_d(x/d)+E_d(x/d)+\ell_d\right).
-\tag{7.1}
-\]
-
-For each fixed odd \(d\),
-
-\[
-M_d(x/d)\to0,
-\qquad
-E_d(x/d)\to0,
-\]
-
-by (PNT) and (5.2). The bounds of Lemmas 4.1 and 6.1 give the dominating functions
-
-\[
-\left|\frac{\mu(d)}{d\phi(d)}\log d\;M_d(x/d)\right|
-\le
-C\frac{\log d}{\phi(d)^2},
-\tag{7.2}
-\]
-
-\[
-\left|\frac{\mu(d)}{d\phi(d)}E_d(x/d)\right|
-\le
-C'\frac{d^{1/2}}{\phi(d)^2}.
-\tag{7.3}
-\]
-
-Both series converge:
-
-\[
-\phi(d)\ge c\frac{d}{\log\log d}
-\]
-
-implies
-
-\[
-\frac{\log d}{\phi(d)^2}\ll\frac{\log d\,(\log\log d)^2}{d^2},
-\qquad
-\frac{d^{1/2}}{\phi(d)^2}\ll\frac{(\log\log d)^2}{d^{3/2}},
-\]
-
-and the sums over odd \(d\) converge. By dominated convergence,
-
-\[
-\lim_{x\to\infty}B(x)
-=
-\sum_{\substack{d\ge1\\ d\ \mathrm{odd}}}
-\frac{\mu(d)}{d\phi(d)}\ell_d.
-\tag{7.4}
-\]
-
-Since \(\ell_d=-2d/\phi(d)\),
-
-\[
-\frac{\mu(d)}{d\phi(d)}\ell_d
-=
--2\frac{\mu(d)}{\phi(d)^2}.
-\]
-
-Therefore
-
-\[
-\lim_{x\to\infty}B(x)
-=
--2\sum_{\substack{d\ge1\\ d\ \mathrm{odd}}}\frac{\mu(d)}{\phi(d)^2}.
-\tag{7.5}
-\]
-
----
-
-## 8. The Euler product
-
-The sum in (7.5) is absolutely convergent because
-\(|\mu(d)|/\phi(d)^2\le1/\phi(d)^2\) and \(\sum 1/\phi(d)^2<\infty\). Its Euler product is
-
-\[
-\sum_{\substack{d\ge1\\ d\ \mathrm{odd}}}\frac{\mu(d)}{\phi(d)^2}
-=
-\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)
-=
-C_2.
-\tag{8.1}
-\]
-
-Combining (7.5) and (8.1):
-
-\[
-\boxed{
-\lim_{x\to\infty}B(x)=-2C_2.
-}
-\tag{8.2}
-\]
-
-This proves the main theorem.
-
-### 8.1. The full sum
-
-The same argument without the odd restriction gives
-
-\[
-\lim_{x\to\infty}\sum_{n\le x}\frac{\mu(n)\log n}{\phi(n)}
-=
--\sum_{d\ge1}\frac{\mu(d)}{\phi(d)^2}
-=
--\prod_{p}\left(1-\frac{1}{(p-1)^2}\right)=0,
-\]
-
-because the \(p=2\) factor is \(1-1/(2-1)^2=0\). The difference between \(0\) and \(-2C_2\) is
-exactly the exclusion of the prime \(2\).
-
----
-
-## 9. The general-\(n\) formula (conjecture)
-
-For even \(n\), define
-
-\[
-S(n,D)=\sum_{\substack{d\le D\\(d,n)=1}}\mu(d)\frac{\log d}{\phi(d)}.
-\]
-
-Numerically, for fixed \(n\) and \(D\to\infty\),
-
-\[
-S(n,D)\longrightarrow
-\begin{cases}
--2C_2, & n=2^k,\\[2mm]
--\dfrac{n}{\phi(n)}\displaystyle\prod_{\substack{p\nmid n\\p>2}}
-\left(1-\dfrac{1}{(p-1)^2}\right), & n\text{ has an odd prime factor}.
-\end{cases}
-\tag{9.1}
-\]
-
-We have verified this to high precision for many \(n\) and \(D=10^6\); for example:
-
-| \(n\) | formula | \(S(n,10^6)\) |
-|---|---:|---:|
-| 6 | \(-2.640864\) | \(-2.640027\) |
-| 30 | \(-3.520863\) | \(-3.519444\) |
-| 74 | \(-1.358\ldots\) | \(-1.356838\) |
-| 202 | \(-1.333660\) | \(-1.331014\) |
-| 210 | \(-4.225036\) | \(-4.220753\) |
-| 20806 | \(-1.346865\) | \(-1.344526\) |
-| 30030 | \(-5.146\ldots\) | \(-5.096\) |
-| 185074 | \(-1.416\ldots\) | \(-1.414910\) |
-
-Formula (9.1) is **not proved** in this note. It is a conjecture supported by the computations.
-
----
-
-## 10. The finite-\(D\) Goldbach inequality (numerical)
-
-For even \(n>50000\) and \(D(n)=\lfloor\sqrt{n/\sqrt{\sqrt n}}\rfloor\), the parity inequality is
+where \(\operatorname{isqrt}\) is the integer floor square root and \(\operatorname{div}\) is
+integer division, the Goldbach parity inequality is
 
 \[
 S(n,D(n))<-1.
-\tag{10.1}
+\tag{1.3}
 \]
 
-We verified (10.1) for all even \(n\le10^7\). The minimum of \(-S\) is
+This inequality is a step in the short-divisor route to Goldbach. The asymptotic formula (1.1)
+shows that the limit is at most \(-2C_2=-1.3203\ldots\), so the inequality has an asymptotic
+margin of about \(0.32\). Formula (1.1) does **not** prove (1.3) for the coupled choice
+\(D=D(n)\), and therefore does not prove Goldbach.
 
+The integer definition (1.2) is the one used in the Goldbach reduction and in the numerical
+code. The real-valued expression \(\lfloor\sqrt{n/\sqrt{\sqrt n}}\rfloor\) is only a heuristic:
+the two differ by intermediate rounding. For example, for \(n=185074\), the real expression gives
+\(94\), while (1.2) gives \(96\), the value used in the reduction.
+
+---
+
+## 2. Analytic input
+
+We use the following classical consequences of the prime number theorem (Landau's theorem):
+\[
+\sum_{m\le y}\frac{\mu(m)}{m}\longrightarrow0,
+\qquad
+\sum_{m\le y}\frac{\mu(m)\log m}{m}\longrightarrow-1.
+\tag{2.1}
+\]
+
+The first estimate is equivalent to the prime number theorem; the second follows from the
+derivative of \(1/\zeta(s)\) at \(s=1\). We use them in the form of bounded partial sums:
+there is an absolute constant \(C_1\) such that for all \(y\ge1\),
+\[
+\left|\sum_{m\le y}\frac{\mu(m)}{m}\right|\le C_1,
+\qquad
+\left|\sum_{m\le y}\frac{\mu(m)\log m}{m}\right|\le C_1.
+\tag{2.2}
+\]
+
+---
+
+## 3. The Dirichlet convolution
+
+Define, for \(m\ge1\),
+\[
+f_n(m)=
+\begin{cases}
+\displaystyle \mu(m)\frac{m}{\phi(m)}, & (m,n)=1,\\[2mm]
+0, & (m,n)>1.
+\end{cases}
+\tag{3.1}
+\]
+
+Let
+\[
+h_n=f_n*1,
+\qquad\text{i.e.}\qquad
+h_n(d)=\sum_{e\mid d}f_n(e).
+\tag{3.2}
+\]
+
+Since \(1*\mu=\varepsilon\) (the identity of Dirichlet convolution), we have
+\[
+f_n=h_n*\mu.
+\tag{3.3}
+\]
+
+Both \(f_n\) and \(h_n\) are multiplicative. We record the local values.
+
+**Lemma 3.1.** Let \(p\) be prime and \(a\ge1\).
+
+- If \(p\mid n\), then \(h_n(p^a)=1\).
+- If \(p\nmid n\), then
+  \[
+  h_n(p^a)=1-\frac{p}{p-1}=-\frac{1}{p-1}.
+  \]
+
+**Proof.** Since \(f_n(p^j)=0\) for \(j\ge2\) (because \(\mu(p^j)=0\)), we have
+\(h_n(p^a)=\sum_{j=0}^a f_n(p^j)=1+f_n(p)\).
+If \(p\mid n\), then \(f_n(p)=0\) and \(h_n(p^a)=1\).
+If \(p\nmid n\), then \(f_n(p)=\mu(p)p/\phi(p)=-p/(p-1)\), hence
+\(h_n(p^a)=1-p/(p-1)=-1/(p-1)\). \(\square\)
+
+**Lemma 3.2.** The series
+\[
+\sum_{d\ge1}\frac{|h_n(d)|(1+\log d)}{d}
+\tag{3.4}
+\]
+converges.
+
+**Proof.** By multiplicativity and Lemma 3.1, the local factors are
+
+\[
+\sum_{a\ge0}\frac{|h_n(p^a)|(1+a\log p)}{p^a}
+=
+\begin{cases}
+\displaystyle 1+\sum_{a\ge1}\frac{1+a\log p}{p^a}, & p\mid n,\\[2mm]
+\displaystyle 1+\frac{1}{p-1}\sum_{a\ge1}\frac{1+a\log p}{p^a}, & p\nmid n.
+\end{cases}
+\]
+
+For \(p\mid n\), the local factor is \(1+O(\log p/p)\); the product over the finitely many
+\(p\mid n\) is finite. For \(p\nmid n\), the local factor is
+\[
+1+\frac{1}{p-1}\left(\frac{1}{p-1}+O\!\left(\frac{\log p}{p}\right)\right)
+=1+O\!\left(\frac{\log p}{p^2}\right)
+\]
+for large \(p\). The product over all primes converges because \(\sum_p\log p/p^2<\infty\).
+Hence (3.4) converges. \(\square\)
+
+---
+
+## 4. Proof of the main theorem
+
+Starting from (3.1), and using \(f_n=h_n*\mu\),
+
+\[
+\begin{aligned}
+S(n,D)
+&=\sum_{m\le D}f_n(m)\frac{\log m}{m}
+=\sum_{m\le D}\frac{\log m}{m}\sum_{d\mid m}h_n(d)\mu(m/d)\\
+&=\sum_{d\le D}h_n(d)
+\sum_{e\le D/d}\mu(e)\frac{\log(de)}{de}.
+\end{aligned}
+\tag{4.1}
+\]
+
+For fixed \(d\), the inner sum is
+
+\[
+I_d(y):=\sum_{e\le y}\mu(e)\frac{\log(de)}{de}
+=
+\frac{\log d}{d}\sum_{e\le y}\frac{\mu(e)}{e}
++\frac1d\sum_{e\le y}\frac{\mu(e)\log e}{e}.
+\tag{4.2}
+\]
+
+By (2.1),
+
+\[
+I_d(y)\longrightarrow-\frac1d
+\qquad (y\to\infty).
+\tag{4.3}
+\]
+
+By (2.2), uniformly in \(y\ge1\),
+
+\[
+|I_d(y)|
+\le
+\frac{C_1(1+\log d)}{d}.
+\tag{4.4}
+\]
+
+Now (3.4) and (4.4) give the dominated convergence hypothesis for the sum in (4.1):
+
+\[
+|h_n(d)I_d(D/d)|
+\le
+|h_n(d)|\frac{C_1(1+\log d)}{d},
+\]
+
+and the dominating series converges by Lemma 3.2. Therefore
+
+\[
+\lim_{D\to\infty}S(n,D)
+=
+\sum_{d\ge1}h_n(d)\left(-\frac1d\right)
+=
+-\sum_{d\ge1}\frac{h_n(d)}{d}.
+\tag{4.5}
+\]
+
+It remains to evaluate the Dirichlet series at \(s=1\). By Lemma 3.1 and multiplicativity,
+
+\[
+\begin{aligned}
+\sum_{d\ge1}\frac{h_n(d)}{d}
+&=
+\prod_{p\mid n}\left(1+\sum_{a\ge1}\frac{1}{p^a}\right)
+\prod_{p\nmid n}\left(1+\sum_{a\ge1}\frac{-1/(p-1)}{p^a}\right)\\
+&=
+\prod_{p\mid n}\left(1+\frac{1}{p-1}\right)
+\prod_{p\nmid n}\left(1-\frac{1}{(p-1)^2}\right)\\
+&=
+\frac{n}{\phi(n)}
+\prod_{p\nmid n}\left(1-\frac{1}{(p-1)^2}\right).
+\end{aligned}
+\tag{4.6}
+\]
+
+Substituting (4.6) into (4.5) proves (1.1). \(\square\)
+
+### 4.1. The odd sum and the twin prime constant
+
+Taking \(n=2\), the condition \((d,2)=1\) is \(d\) odd, and
+
+\[
+\frac{n}{\phi(n)}=2,
+\qquad
+\prod_{p\nmid2}\left(1-\frac{1}{(p-1)^2}\right)
+=
+\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)
+=C_2.
+\]
+
+Thus
+
+\[
+\lim_{D\to\infty}
+\sum_{\substack{d\le D\\ d\ \mathrm{odd}}}\mu(d)\frac{\log d}{\phi(d)}
+=
+-2C_2.
+\tag{4.7}
+\]
+
+Taking \(n=1\), the product in (1.1) contains the factor \(p=2\),
+\(1-1/(2-1)^2=0\), so the full sum tends to \(0\):
+
+\[
+\lim_{D\to\infty}\sum_{d\le D}\mu(d)\frac{\log d}{\phi(d)}=0.
+\tag{4.8}
+\]
+
+---
+
+## 5. Numerical verification
+
+### 5.1. The general formula and the odd sum
+
+The script `numerics/verify_limit.py` computes the odd sum \(B(D)\) for \(D\le10^7\).
+The odd sum approaches \(-2C_2=-1.3203236316\ldots\):
+
+| \(D\) | \(B(D)\) | \(B(D)+2C_2\) |
+|---:|---:|---:|
+| \(10^3\) | \(-1.341132\) | \(-0.020808\) |
+| \(10^4\) | \(-1.344972\) | \(-0.024648\) |
+| \(10^5\) | \(-1.324307\) | \(-0.003983\) |
+| \(10^6\) | \(-1.317102\) | \(0.003222\) |
+| \(10^7\) | \(-1.319051\) | \(0.001272\) |
+
+The script `numerics/verify_general.py` checks formula (1.1) for selected \(n\) at \(D=10^6\):
+
+| \(n\) | formula (1.1) | \(S(n,10^6)\) |
+|---|---:|---:|
+| \(6\) | \(-2.640647\) | \(-2.639446\) |
+| \(74\) | \(-1.358047\) | \(-1.355240\) |
+| \(202\) | \(-1.333660\) | \(-1.331014\) |
+| \(185074\) | \(-1.416477\) | \(-1.414910\) |
+
+The differences are due to the slow convergence of the truncated sums.
+
+### 5.2. The Goldbach parity inequality
+
+The script `numerics/scan_parity.py` checks
+
+\[
+S(n,D(n))<-1
+\]
+
+for all even \(n\le10^7\), using the integer definition (1.2) and the exact
+inclusion–exclusion formula
+\[
+S(n,D)=\sum_{e\mid\operatorname{rad}(n)}\mu(e)C_e(D),
+\qquad
+C_e(D)=\sum_{\substack{d\le D\\ e\mid d}}\mu(d)\frac{\log d}{\phi(d)}.
+\]
+
+The minimum of \(-S\) is
 \[
 1.103046716\ldots
 \quad\text{at}\quad
 n=185074=2\cdot37\cdot41\cdot61,\quad D=96.
 \]
 
-This is numerical evidence, not a proof for all \(n\). The asymptotic theorem (8.2) gives the
-limit \(-2C_2=-1.3203\ldots\), so the finite-\(D\) inequality has a margin of about \(0.32\); the
-remaining problem is quantitative.
+This is numerical evidence, not a proof for all \(n\).
 
 ---
 
-## 11. What is proved and what is not
+## 6. What is proved and what is not
 
-**Proved (assuming PNT):**
+**Proved (using the prime number theorem):**
 
-- \(\displaystyle \lim_{x\to\infty}B(x)=-2C_2\).
-- The uniform bounds of Lemmas 4.1 and 6.1.
-- The divisor estimate (6.2).
+- Formula (1.1) for every \(n\ge1\).
+- The odd-sum limit \(-2C_2\).
+- The full-sum limit \(0\).
 
 **Numerically verified, not proved:**
 
-- The general-\(n\) formula (9.1).
-- The finite-\(D\) inequality (10.1) for \(n\le10^7\).
+- The finite-\(D\) inequality \(S(n,D(n))<-1\) for all even \(n\le10^7\).
+- The value \(n=185074\), \(D=96\) as the worst case in that range.
 
 **Not proved:**
 
-- (10.1) for all even \(n>50000\).
+- The inequality \(S(n,D(n))<-1\) for all even \(n>50000\).
 - Goldbach.
 
 ---
@@ -535,7 +373,6 @@ remaining problem is quantitative.
 
 - H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I: Classical Theory*,
   Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007.
-  (The full-sum exercise and the prime number theorem.)
 - G. H. Hardy, “Note on Ramanujan's trigonometrical function \(c_q(n)\), and certain series of
   arithmetical functions”, *Proc. Cambridge Philos. Soc.* 20 (1921), 263–271.
 - The twin prime constant:
