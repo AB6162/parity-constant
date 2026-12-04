@@ -12,7 +12,9 @@ factors of n:
     C_e(D)  = sum_{d <= D, e | d} mu(d) log(d) / phi(d).
 
 Usage: python3 scan_parity.py [NMAX]     (default 2_000_000)
-For NMAX = 10^7 the scan takes a few minutes.
+For NMAX = 10^7 the scan takes a few minutes. For NMAX = 10^8 use the
+compiled scanner scan_parity_fast.cs (a few seconds); the Python script
+becomes memory-bound above 10^7.
 """
 import math
 import sys

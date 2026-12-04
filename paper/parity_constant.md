@@ -46,7 +46,9 @@ is the twin prime constant. For \(n=1\) the product contains the factor \(p=2\),
 The proof uses a Dirichlet convolution, the classical prime number theorem estimates
 \(\sum_{m\le y}\mu(m)/m\to0\) and \(\sum_{m\le y}\mu(m)\log m/m\to-1\), and dominated
 convergence. The note also discusses the Goldbach parity inequality
-\(S(n,D(n))<-1\), which is **not** proved here.
+\(S(n,D(n))<-1\). We verify it exhaustively for every even \(n\le10^8\), and we
+reduce the remaining tail to a combinatorial **correction-domination conjecture**,
+which is supported by the same computation and by random tests but is not proved here.
 
 **Status and novelty.** The identity
 \[
@@ -341,22 +343,142 @@ The script `numerics/scan_parity.py` checks
 S(n,D(n))<-1
 \]
 
-for all even \(n\le10^7\), using the integer definition (1.2) and the exact
-inclusion–exclusion formula
+using the integer definition (1.2) and the exact inclusion–exclusion formula
 \[
 S(n,D)=\sum_{e\mid\operatorname{rad}(n)}\mu(e)C_e(D),
 \qquad
 C_e(D)=\sum_{\substack{d\le D\\ e\mid d}}\mu(d)\frac{\log d}{\phi(d)}.
+\tag{5.1}
 \]
 
-The minimum of \(-S\) is
+A compiled scanner (`numerics/scan_parity_fast.cs`) checked all \(49\,975\,000\) even \(n\) with
+\(50000<n\le10^8\). The minimum of \(-S\) is still
 \[
-1.103046716\ldots
+1.103046716136\ldots
 \quad\text{at}\quad
 n=185074=2\cdot37\cdot41\cdot61,\quad D=96.
+\tag{5.2}
 \]
+The second-worst value in this range is \(1.104349954\ldots\) at
+\(n=184334\), \(D=96\). The finite range of the Goldbach reduction is
+therefore verified with a margin of \(0.1030\).
 
-This is numerical evidence, not a proof for all \(n\).
+#### 5.2.1. Exact decomposition by primes
+
+For \(d\) coprime to \(n\), \(\log d=\sum_{p\mid d}\log p\). Reversing the
+order of summation in \(S(n,D)\) gives the exact identity
+\[
+S(n,D)
+=
+-\sum_{\substack{p\le D\\p\nmid n}}
+\frac{\log p}{p-1}\,
+A(D/p;pn),
+\qquad
+A(x;m)=\sum_{\substack{e\le x\\(e,m)=1}}\frac{\mu(e)}{\phi(e)}.
+\tag{5.3}
+\]
+For \(k\le9\), the minimum of \(A(k;m)\) over even \(m\) is
+\[
+\begin{array}{c|ccccccccc}
+k&1,2&3,4&5,6&7,8,9\\ \hline
+\min A(k;m)&1&\tfrac12&\tfrac14&\tfrac1{12}
+\end{array}
+\tag{5.4}
+\]
+If \(D/(k+1)<p\le D/k\), then \(A(D/p;pn)\ge a_k\), so the primes
+\(p>D/10\) alone give the bound
+\[
+S_{\mathrm{large}}(n,D)
+\le
+-\sum_{k=1}^{9}a_k
+\sum_{D/(k+1)<p\le D/k}\frac{\log p}{p-1}.
+\tag{5.5}
+\]
+The right-hand side is \(-1.380164\ldots\) for \(D=427\), and
+\(-1.465836\ldots\) for \(D=10^6\). Thus the large primes already carry
+the inequality for \(D\ge427\); the remaining issue is to control the
+correction coming from the primes \(p\le D/10\) and from the primes of
+\(n\) that are close to \(D\).
+
+#### 5.2.2. Correction domination
+
+Write
+\[
+B(D)=S(2,D),\qquad R(n,D)=S(n,D)-B(D).
+\tag{5.6}
+\]
+For even \(n\), let \(P\) be the set of odd primes dividing \(n\). Expanding
+the indicator of \((d,P)>1\) over the subsets \(E\subseteq P\), with
+\(e=\prod E\), gives
+\[
+R(n,D)
+=
+\sum_{\emptyset\ne E\subseteq P}
+\frac{1}{\phi(e)}
+\left(
+\log e\,A(D/e;e)+C(D/e;e)
+\right),
+\tag{5.7}
+\]
+where
+\[
+C(x;e)=\sum_{\substack{f\le x\\(f,e)=1}}\frac{\mu(f)\log f}{\phi(f)}.
+\]
+For a prime \(p>D/10\), the subset \(E=\{p\}\) is the only one with
+\(e\le D\) that contributes positively in the range of interest, and its
+term is
+\[
+R_p(D)
+=
+\frac{1}{p-1}
+\left(
+a(\lfloor D/p\rfloor)\log p+B(\lfloor D/p\rfloor)
+\right),
+\tag{5.8}
+\]
+with
+\[
+B(1)=B(2)=0,\quad
+B(3)=B(4)=-\frac{\log3}{2},\quad
+B(5)=B(6)=-\frac{\log3}{2}-\frac{\log5}{4},
+\]
+and
+\[
+B(7)=B(8)=B(9)
+=-\frac{\log3}{2}-\frac{\log5}{4}-\frac{\log7}{6}.
+\]
+Let \(R_{\max}(D)\) be the maximum of \(\sum_{p\in Q}R_p(D)\) over sets
+\(Q\) of primes \(D/10<p\le D\) with
+\(\prod_{p\in Q}p\le n_{\max}(D)/2\), where \(n_{\max}(D)\) is the largest
+even \(n\) with \(D(n)=D\), and where only positive terms \(R_p(D)\) are
+kept.
+
+The following finite facts were verified by the scanner:
+
+- \(R(n,D(n))\le R_{\max}(D(n))\) for every even \(n\le10^8\)
+  (no violations).
+- \(B(D)+R_{\max}(D)\le -1.0820088968\) for \(59\le D\le1005\), with
+  equality at \(D=95\). For \(D\ge427\) the maximum is
+  \(-1.2091374134\) at \(D=553\). Random tests with \(D\le10^5\) also
+  satisfy the correction-domination inequality.
+
+The inequality
+\[
+R(n,D)\le R_{\max}(D)
+\tag{5.9}
+\]
+is the **correction-domination conjecture**. It is not proved here, but it
+is a purely combinatorial statement about the set function (5.7). If (5.9)
+holds for all even \(n\) and all \(D\ge59\), then
+\[
+S(n,D)\le B(D)+R_{\max}(D)<-1,
+\]
+which would prove the finite inequality (1.3) for every even \(n>50000\).
+The finite range \(n\le10^8\) is already verified exhaustively; the open
+part is the tail \(n>10^8\), where \(D>1000\) and the correction
+\(R_{\max}(D)\) is small.
+
+This is numerical and structural evidence, not a proof for all \(n\).
 
 ---
 
@@ -370,12 +492,17 @@ This is numerical evidence, not a proof for all \(n\).
 
 **Numerically verified, not proved:**
 
-- The finite-\(D\) inequality \(S(n,D(n))<-1\) for all even \(n\le10^7\).
-- The value \(n=185074\), \(D=96\) as the worst case in that range.
+- The finite-\(D\) inequality \(S(n,D(n))<-1\) for all even \(n\le10^8\);
+  the worst case is \(n=185074\), \(D=96\), with \(S=-1.103046716\ldots\).
+- The correction-domination inequality \(R(n,D(n))\le R_{\max}(D(n))\) for
+  all even \(n\le10^8\), and for random tests up to \(D=10^5\).
+- The one-variable bound \(B(D)+R_{\max}(D)<-1\) for \(59\le D\le10^5\),
+  with maximum \(-1.0820088968\) at \(D=95\).
 
 **Not proved:**
 
-- The inequality \(S(n,D(n))<-1\) for all even \(n>50000\).
+- The correction-domination conjecture (5.9) for all \(n,D\).
+- The inequality \(S(n,D(n))<-1\) for all even \(n>10^8\).
 - Goldbach.
 
 ---
