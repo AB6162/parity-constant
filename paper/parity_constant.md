@@ -472,6 +472,39 @@ single prime *decreases* \(R\); nevertheless \(R\le R_{\max}(63)\). Thus
 with the extremal large-prime configuration, not a consequence of deleting
 small primes one at a time.
 
+#### 5.2.3. A route to the correction-domination conjecture
+
+For \(D\ge100\), the set of primes splits into
+\[
+P=S\cup M\cup L,
+\]
+where \(S\subseteq\{3,5,7\}\), \(M\subseteq[11,D/10]\), and
+\(L\subseteq(D/10,D]\). If \(m\in M\) and \(\ell\in L\), then
+\(m\ell>11D/10>D\), so \(M\) does not interact with \(L\). Moreover, if
+\(s\in S\) and \(\ell\in L\), the product \(s\ell\) can be at most \(D\)
+only for \(s=3,5,7\); this is the only coupling between small primes and
+large primes.
+
+Numerically, for every \(D\le10^6\) the maximum of \(R(S,D)\) over sets
+\(S\subseteq[11,D/10]\) is negative (it is \(-5.1\cdot10^{-5}\) at
+\(D=10^5\) and \(-3.2\cdot10^{-6}\) at \(D=10^6\), attained near
+\(p=D/10\)). For the eight subsets \(S\subseteq\{3,5,7\}\), the negative
+cost \(R(S,D)\) dominates the largest possible boost of the large-prime
+terms; for example, at \(D=10^4\) the total for \(S=\{3,5,7\}\) is
+\(-2.73\), versus \(R_{\max}=0.00648\). This reduces (5.9) to two concrete
+lemmas:
+
+1. **Middle primes are harmless:** \(R(S,D)\le0\) for every
+   \(S\subseteq[11,D/10]\), in the range where the middle primes do not
+   couple with \(L\).
+2. **Small-prime trade-off:** for each \(S\subseteq\{3,5,7\}\), the sum of
+   \(R(S,D)\) and the maximal coupled large-prime contribution is at most
+   \(R_{\max}(D)\).
+
+Both lemmas are verified numerically in the ranges above, but neither is
+proved here. They are the natural next targets for a complete proof of
+(5.9).
+
 The inequality
 \[
 R(n,D)\le R_{\max}(D)
