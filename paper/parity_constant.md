@@ -379,7 +379,7 @@ A(x;m)=\sum_{\substack{e\le x\\(e,m)=1}}\frac{\mu(e)}{\phi(e)}.
 \]
 For \(k\le9\), the minimum of \(A(k;m)\) over even \(m\) is
 \[
-\begin{array}{c|ccccccccc}
+\begin{array}{c|cccc}
 k&1,2&3,4&5,6&7,8,9\\ \hline
 \min A(k;m)&1&\tfrac12&\tfrac14&\tfrac1{12}
 \end{array}
@@ -424,9 +424,10 @@ where
 \[
 C(x;e)=\sum_{\substack{f\le x\\(f,e)=1}}\frac{\mu(f)\log f}{\phi(f)}.
 \]
-For a prime \(p>D/10\), the subset \(E=\{p\}\) is the only one with
-\(e\le D\) that contributes positively in the range of interest, and its
-term is
+For \(D\ge100\) and a prime \(p>D/10\), every subset \(E\) with
+\(|E|\ge2\) has \(e>D\), and \(p>D/p\), so the condition \((f,p)=1\) is
+automatic. Thus the subset \(E=\{p\}\) is the only one with \(e\le D\), and
+its term is
 \[
 R_p(D)
 =
@@ -447,6 +448,8 @@ and
 B(7)=B(8)=B(9)
 =-\frac{\log3}{2}-\frac{\log5}{4}-\frac{\log7}{6}.
 \]
+For \(59\le D<100\) the formula is interpreted with the actual values of
+\(A\) and \(C\); this finite range is covered by the exhaustive check.
 Let \(R_{\max}(D)\) be the maximum of \(\sum_{p\in Q}R_p(D)\) over sets
 \(Q\) of primes \(D/10<p\le D\) with
 \(\prod_{p\in Q}p\le n_{\max}(D)/2\), where \(n_{\max}(D)\) is the largest
