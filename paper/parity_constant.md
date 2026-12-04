@@ -365,8 +365,9 @@ therefore verified with a margin of \(0.1030\).
 
 #### 5.2.1. Exact decomposition by primes
 
-For \(d\) coprime to \(n\), \(\log d=\sum_{p\mid d}\log p\). Reversing the
-order of summation in \(S(n,D)\) gives the exact identity
+For even \(n\) and \(d\) coprime to \(n\), \(d\) is odd and
+\(\log d=\sum_{p\mid d}\log p\). Reversing the order of summation in
+\(S(n,D)\) gives the exact identity
 \[
 S(n,D)
 =
@@ -374,7 +375,7 @@ S(n,D)
 \frac{\log p}{p-1}\,
 A(D/p;pn),
 \qquad
-A(x;m)=\sum_{\substack{e\le x\\(e,m)=1}}\frac{\mu(e)}{\phi(e)}.
+A(x;m)=\sum_{\substack{e\le x\\(e,m)=1\\ e\ \mathrm{odd}}}\frac{\mu(e)}{\phi(e)}.
 \tag{5.3}
 \]
 For \(k\le9\), the minimum of \(A(k;m)\) over even \(m\) is
@@ -422,7 +423,7 @@ R(n,D)
 \]
 where
 \[
-C(x;e)=\sum_{\substack{f\le x\\(f,e)=1}}\frac{\mu(f)\log f}{\phi(f)}.
+C(x;e)=\sum_{\substack{f\le x\\(f,e)=1\\ f\ \mathrm{odd}}}\frac{\mu(f)\log f}{\phi(f)}.
 \]
 For \(D\ge100\) and a prime \(p>D/10\), every subset \(E\) with
 \(|E|\ge2\) has \(e>D\), and \(p>D/p\), so the condition \((f,p)=1\) is
