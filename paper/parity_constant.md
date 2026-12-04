@@ -460,7 +460,7 @@ The following finite facts were verified by the scanner:
 
 - \(R(n,D(n))\le R_{\max}(D(n))\) for every even \(n\le10^8\)
   (no violations).
-- \(B(D)+R_{\max}(D)\le -1.0820088968\) for \(59\le D\le1005\), with
+- \(B(D)+R_{\max}(D)\le -1.0820088968\) for \(59\le D\le1000\), with
   equality at \(D=95\). For \(D\ge427\) the maximum is
   \(-1.2091374134\) at \(D=553\). Random tests with \(D\le10^5\) also
   satisfy the correction-domination inequality.
