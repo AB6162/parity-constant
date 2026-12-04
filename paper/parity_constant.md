@@ -486,10 +486,12 @@ where \(S\subseteq\{3,5,7\}\), \(M\subseteq[11,D/10]\), and
 only for \(s=3,5,7\); this is the only coupling between small primes and
 large primes.
 
-Numerically, for every \(D\le10^6\) the maximum of \(R(S,D)\) over sets
-\(S\subseteq[11,D/10]\) is negative (it is \(-5.1\cdot10^{-5}\) at
-\(D=10^5\) and \(-3.2\cdot10^{-6}\) at \(D=10^6\), attained near
-\(p=D/10\)). For the eight subsets \(S\subseteq\{3,5,7\}\), the negative
+Numerically, the single-prime contribution \(R(\{p\},D)\) is negative for
+every \(p\in[11,D/10]\) up to \(D=10^6\) (it is
+\(-5.1\cdot10^{-5}\) at \(D=10^5\) and \(-3.2\cdot10^{-6}\) at
+\(D=10^6\), attained near \(p=D/10\)). Exhaustive checks of pairs, and
+random checks of triples, also give negative totals for \(D\le10^4\).
+For the eight subsets \(S\subseteq\{3,5,7\}\), the negative
 cost \(R(S,D)\) dominates the largest possible boost of the large-prime
 terms; for example, at \(D=10^4\) the total for \(S=\{3,5,7\}\) is
 \(-2.73\), versus \(R_{\max}=0.00648\). This reduces (5.9) to two concrete
